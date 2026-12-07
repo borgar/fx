@@ -19,12 +19,14 @@ const CHAR_9 = 57;
 const reIsBoolean = /^(TRUE|FALSE)$/i;
 const reIsLinkIndex = /^\d+$/;
 
-function hasBannedChar (str: string): boolean {
+function hasBannedChar (str: string, isSheet: boolean): boolean {
+  let sheetStart = isSheet;
   for (const s of str) {
     const cp = s.codePointAt(0);
-    if (charNeedsEscape(cp)) {
+    if (charNeedsEscape(cp, sheetStart)) {
       return true;
     }
+    sheetStart = false;
   }
   return false;
 }
@@ -44,7 +46,7 @@ export function needQuotes (scope: string, blockSheetRanges: boolean, bracketed:
       }
       return bits.some(bit => needQuotes(bit, blockSheetRanges, bracketed)) ? 1 : 0;
     }
-    if (hasBannedChar(scope)) {
+    if (hasBannedChar(scope, !bracketed)) {
       return 1;
     }
     if (hasLeadingRC(scope) || isA1(scope)) {
