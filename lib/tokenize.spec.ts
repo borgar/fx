@@ -2362,6 +2362,29 @@ describe('lexer', () => {
   });
 
   describe('r and c as names within LET and LAMBDA calls', () => {
+    test('after a nested call', () => {
+      isTokens('=LET(r,LET(c,1,c),r)+r', [
+        { type: FX_PREFIX, value: '=' },
+        { type: FUNCTION, value: 'LET' },
+        { type: OPERATOR, value: '(' },
+        { type: REF_NAMED, value: 'r' },
+        { type: OPERATOR, value: ',' },
+        { type: FUNCTION, value: 'LET' },
+        { type: OPERATOR, value: '(' },
+        { type: REF_NAMED, value: 'c' },
+        { type: OPERATOR, value: ',' },
+        { type: NUMBER, value: '1' },
+        { type: OPERATOR, value: ',' },
+        { type: REF_NAMED, value: 'c' },
+        { type: OPERATOR, value: ')' },
+        { type: OPERATOR, value: ',' },
+        { type: REF_NAMED, value: 'r' },
+        { type: OPERATOR, value: ')' },
+        { type: OPERATOR, value: '+' },
+        { type: UNKNOWN, value: 'r' }
+      ]);
+    });
+
     test('r and c context sensitivity', () => {
       isTokens('=c*(LAMBDA(r,c,r*c)+r)+r', [
         { type: FX_PREFIX, value: '=' },
