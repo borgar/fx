@@ -83,6 +83,20 @@ describe('stringifyA1Ref', () => {
     expect(stringifyA1Ref({ context: [ 'แผ่นที่.๑๓' ], range: rangeA1 })).toBe('แผ่นที่.๑๓!A1');
   });
 
+  test('quotes characters that Excel for Windows refuses unquoted', () => {
+    expect(stringifyA1Ref({ context: [ 's_\u037f' ], range: rangeA1 })).toBe("'s_\u037f'!A1");
+    expect(stringifyA1Ref({ context: [ 's_\u0524' ], range: rangeA1 })).toBe("'s_\u0524'!A1");
+    expect(stringifyA1Ref({ context: [ 'b_\u037f.xlsx', 'Sheet1' ], range: rangeA1 })).toBe("'[b_\u037f.xlsx]Sheet1'!A1");
+  });
+
+  test('quotes characters that Excel for Windows refuses unquoted only at the start of a sheet name', () => {
+    expect(stringifyA1Ref({ context: [ '\u0300s' ], range: rangeA1 })).toBe("'\u0300s'!A1");
+    expect(stringifyA1Ref({ context: [ 's\u0300' ], range: rangeA1 })).toBe('s\u0300!A1');
+    expect(stringifyA1Ref({ context: [ 'Jan:\u0300s' ], range: rangeA1 })).toBe("'Jan:\u0300s'!A1");
+    expect(stringifyA1Ref({ context: [ 'Book.xlsx', '\u0300s' ], range: rangeA1 })).toBe("'[Book.xlsx]\u0300s'!A1");
+    expect(stringifyA1Ref({ context: [ '\u0300b.xlsx', 'Sheet1' ], range: rangeA1 })).toBe('[\u0300b.xlsx]Sheet1!A1');
+  });
+
   test('3D references are quoted per endpoint', () => {
     expect(stringifyA1Ref({ context: [ 'Jan:Dec' ], range: rangeA1 })).toBe('Jan:Dec!A1');
     expect(stringifyA1Ref({ context: [ 'Sheet 1:Sheet 2' ], range: rangeA1 })).toBe("'Sheet 1:Sheet 2'!A1");
@@ -162,6 +176,13 @@ describe('stringifyA1Ref in XLSX mode', () => {
     expect(stringifyA1RefXlsx({ workbookName: '1040.xlsx', sheetName: 'Sheet1', range: rangeA1 })).toBe("'[1040.xlsx]Sheet1'!A1");
     expect(stringifyA1RefXlsx({ workbookName: '1040.xlsx', name: 'foo' })).toBe("'[1040.xlsx]'!foo");
     expect(stringifyA1RefXlsx({ sheetName: '1040', name: 'foo' })).toBe("'1040'!foo");
+  });
+
+  test('quotes characters that Excel for Windows refuses unquoted', () => {
+    expect(stringifyA1RefXlsx({ sheetName: 's_\u037f', range: rangeA1 })).toBe("'s_\u037f'!A1");
+    expect(stringifyA1RefXlsx({ sheetName: '\u0300s', range: rangeA1 })).toBe("'\u0300s'!A1");
+    expect(stringifyA1RefXlsx({ sheetName: 's\u0300', range: rangeA1 })).toBe('s\u0300!A1');
+    expect(stringifyA1RefXlsx({ workbookName: '\u0300b.xlsx', sheetName: 'Sheet1', range: rangeA1 })).toBe('[\u0300b.xlsx]Sheet1!A1');
   });
 
   test('an external link index is not quoted', () => {

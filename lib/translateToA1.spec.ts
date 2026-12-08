@@ -366,4 +366,11 @@ describe('quotes characters above U+00AF', () => {
     isR2A("=SUM('Alpha:My\u00bbSheet'!R1C1)", 'A1', "=SUM('Alpha:My\u00bbSheet'!$A$1)");
     isR2A("='[My\u00bbBook.xlsx]Sheet1'!R1C1", 'A1', "='[My\u00bbBook.xlsx]Sheet1'!$A$1");
   });
+
+  test('keeps the quotes on a name with a character that Excel for Windows refuses unquoted', () => {
+    isR2A("='s_\u037f'!RC[-2]", 'C1', "='s_\u037f'!A1");
+    isR2A("='\u0300s'!RC[-2]", 'C1', "='\u0300s'!A1");
+    isR2A("='s\u0300'!RC[-2]", 'C1', '=s\u0300!A1');
+    isR2A("='[\u0300b.xlsx]Sheet1'!R1C1", 'A1', '=[\u0300b.xlsx]Sheet1!$A$1');
+  });
 });
