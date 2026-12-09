@@ -446,6 +446,13 @@ describe('parser', () => {
       isInvalidExpr('=FOO(');
       isInvalidExpr('=FOO ()');
     });
+
+    test('function arguments must be separated by commas', () => {
+      isInvalidExpr('=SUM("a"1)');
+      isInvalidExpr('=IF("q"14=0,0,1)');
+      isInvalidExpr('=SUM(1,"a"1)');
+      isInvalidExpr('=SUM((1)2)');
+    });
   });
 
   describe('parse unary operators', () => {

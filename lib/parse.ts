@@ -452,6 +452,9 @@ infix('(', 90, function (this: CallExpression & { value?: string }, left) {
           advance(',');
           lastWasComma = true;
         }
+        else if (currentNode.id !== ')') {
+          halt(`Expected ) but got ${currentNode.id}`);
+        }
       }
     }
     unionRefs(prevState);
