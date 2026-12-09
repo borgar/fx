@@ -42,7 +42,8 @@ function fixRCNames (tokens: Token[], r1c1Mode?: boolean): Token[] {
         parenDepth++;
         if (lastToken?.type === FUNCTION) {
           if (reLetLambda.test(lastToken.value)) {
-            withinCall = parenDepth;
+            // r and c are names until the outermost call ends
+            withinCall ||= parenDepth;
           }
         }
       }
