@@ -40,7 +40,7 @@ function fixRCNames (tokens: Token[], r1c1Mode?: boolean): Token[] {
     if (tokenType === OPERATOR) {
       if (token.value === '(') {
         parenDepth++;
-        if (lastToken.type === FUNCTION) {
+        if (lastToken?.type === FUNCTION) {
           if (reLetLambda.test(lastToken.value)) {
             withinCall = parenDepth;
           }

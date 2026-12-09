@@ -2410,6 +2410,23 @@ describe('lexer', () => {
         { type: UNKNOWN, value: 'r' }
       ]);
     });
+
+    test('formula starting with a parenthesis', () => {
+      isTokens('(LET(r,1,r))+r', [
+        { type: OPERATOR, value: '(' },
+        { type: FUNCTION, value: 'LET' },
+        { type: OPERATOR, value: '(' },
+        { type: REF_NAMED, value: 'r' },
+        { type: OPERATOR, value: ',' },
+        { type: NUMBER, value: '1' },
+        { type: OPERATOR, value: ',' },
+        { type: REF_NAMED, value: 'r' },
+        { type: OPERATOR, value: ')' },
+        { type: OPERATOR, value: ')' },
+        { type: OPERATOR, value: '+' },
+        { type: UNKNOWN, value: 'r' }
+      ]);
+    });
   });
 
   describe('a lone r or c before ":" is a name unless it starts a sheet span', () => {
