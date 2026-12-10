@@ -115,7 +115,7 @@ export function translateTokensToR1C1 (
         // @ts-expect-error -- reusing the object, switching it to R1C1 by swapping the range
         ref.range = range;
         let val = stringifyR1C1RefXlsx(ref);
-        // the reference may carry a prefix if the tokens were merged: Sheet1!C
+        // the reference has a prefix if the tokens were merged: Sheet1!C
         if (withinCall && isRCTokenValue(val.slice(val.lastIndexOf('!') + 1))) {
           val += '[0]';
         }
