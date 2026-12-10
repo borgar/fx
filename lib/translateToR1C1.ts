@@ -81,7 +81,8 @@ export function translateTokensToR1C1 (
         const lastToken = outTokens[outTokens.length - 1];
         if (lastToken && lastToken.type === FUNCTION) {
           if (reLetLambda.test(lastToken.value)) {
-            withinCall = parenDepth;
+            // a lone R or C is read as a name until the outermost call ends
+            withinCall ||= parenDepth;
           }
         }
       }

@@ -310,4 +310,13 @@ describe('translate does not create invalid LET arguments', () => {
       { type: OPERATOR, value: ')' }
     ]);
   });
+
+  test('C + R ranges after a nested LET or LAMBDA call are unambiguous', () => {
+    isA2R('=LET(x,LET(y,1,y),ROW(2:2))', 'B2', '=LET(x,LET(y,1,y),ROW(R[0]))');
+    isA2R('=LET(x,LET(y,1,y),COLUMN(B:B))', 'B2', '=LET(x,LET(y,1,y),COLUMN(C[0]))');
+    isA2R('=LET(f,LAMBDA(v,v*2),SUM(Sheet2!A:A,Sheet2!B:B))', 'B2', '=LET(f,LAMBDA(v,v*2),SUM(Sheet2!C[-1],Sheet2!C[0]))');
+    isA2R('=LAMBDA(a,LAMBDA(b,b)(a)+ROW(2:2))(1)', 'B2', '=LAMBDA(a,LAMBDA(b,b)(a)+ROW(R[0]))(1)');
+    // the outermost call has ended
+    isA2R('=LET(x,LET(y,1,y),x)+ROW(2:2)', 'B2', '=LET(x,LET(y,1,y),x)+ROW(R)');
+  });
 });
