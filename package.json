@@ -53,14 +53,14 @@
     "@eslint/js": "~10.0.1",
     "benchmark": "~2.1.4",
     "concat-md": "~0.5.1",
-    "eslint": "~10.15.0",
-    "globals": "~17.14.0",
-    "tsdown": "~0.23.7",
+    "eslint": "~10.16.0",
+    "globals": "~17.15.0",
+    "tsdown": "~0.23.10",
     "typedoc": "~0.28.20",
     "typedoc-plugin-markdown": "~4.14.1",
     "typescript": "~5.9.3",
-    "typescript-eslint": "~8.74.0",
-    "vitest": "~5.1.1"
+    "typescript-eslint": "~8.75.0",
+    "vitest": "~5.1.2"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
