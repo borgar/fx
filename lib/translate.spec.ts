@@ -33,3 +33,14 @@ describe('translate absolute cells from A1 to RC', () => {
     okayRoundTrip('=foo:C3:D4', 'A1', { allowTernary: false });
   });
 });
+
+describe('translate current row and column references in LET and LAMBDA', () => {
+  test('after a nested LET or LAMBDA call', () => {
+    okayRoundTrip('=LET(x,LET(y,1,y),ROW(10:10))', 'B10');
+    okayRoundTrip('=LET(x,LET(y,1,y),COLUMN(B:B))', 'B10');
+    okayRoundTrip('=LET(f,LAMBDA(v,v*2),XLOOKUP(2,Data!A:A,Data!B:B))', 'B20');
+    okayRoundTrip("=LET(x,LET(y,1,y),SUM('My Data'!B:B))", 'B10');
+    okayRoundTrip('=LAMBDA(a,LAMBDA(b,b)(a)+ROW(10:10))(1)', 'B10');
+    okayRoundTrip('=LET(x,LET(y,1,y),x)+ROW(10:10)', 'B10');
+  });
+});

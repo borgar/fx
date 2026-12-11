@@ -1,7 +1,8 @@
 import { describe, test, expect } from 'vitest';
 import { translateFormulaToR1C1, translateTokensToR1C1 } from './translateToR1C1.ts';
-import { tokenize } from './tokenize.ts';
+import { tokenize, tokenizeXlsx } from './tokenize.ts';
 import { addTokenMeta } from './addTokenMeta.ts';
+import { stringifyTokens } from './stringifyTokens.ts';
 import { FUNCTION, FX_PREFIX, OPERATOR, REF_RANGE, REF_BEAM, REF_STRUCT, REF_NAMED, NUMBER } from './constants.ts';
 
 function isA2R (expr: string, anchor: string, result: string) {
@@ -309,5 +310,25 @@ describe('translate does not create invalid LET arguments', () => {
       { type: REF_NAMED, value: 'c' },
       { type: OPERATOR, value: ')' }
     ]);
+  });
+
+  test('C + R ranges after a nested LET or LAMBDA call are unambiguous', () => {
+    isA2R('=LET(x,LET(y,1,y),ROW(2:2))', 'B2', '=LET(x,LET(y,1,y),ROW(R[0]))');
+    isA2R('=LET(x,LET(y,1,y),COLUMN(B:B))', 'B2', '=LET(x,LET(y,1,y),COLUMN(C[0]))');
+    isA2R('=LET(f,LAMBDA(v,v*2),SUM(Sheet2!A:A,Sheet2!B:B))', 'B2', '=LET(f,LAMBDA(v,v*2),SUM(Sheet2!C[-1],Sheet2!C[0]))');
+    isA2R('=LAMBDA(a,LAMBDA(b,b)(a)+ROW(2:2))(1)', 'B2', '=LAMBDA(a,LAMBDA(b,b)(a)+ROW(R[0]))(1)');
+    // the outermost call has ended
+    isA2R('=LET(x,LET(y,1,y),x)+ROW(2:2)', 'B2', '=LET(x,LET(y,1,y),x)+ROW(R)');
+  });
+
+  test('C + R ranges with a prefix are unambiguous in merged tokens', () => {
+    const isMergedA2R = (expr: string, anchor: string, result: string) => {
+      const tokens = tokenizeXlsx(expr);
+      expect(stringifyTokens(translateTokensToR1C1(tokens, anchor))).toBe(result);
+    };
+    isMergedA2R('=LET(k,1,SUM(Sheet2!B:B)+k)', 'B2', '=LET(k,1,SUM(Sheet2!C[0])+k)');
+    isMergedA2R("=LET(k,1,SUM('My Sheet'!2:2)+k)", 'B2', "=LET(k,1,SUM('My Sheet'!R[0])+k)");
+    isMergedA2R('=LET(k,1,SUM([1]Sheet2!B:B)+k)', 'B2', '=LET(k,1,SUM([1]Sheet2!C[0])+k)');
+    isMergedA2R('=SUM(Sheet2!B:B)', 'B2', '=SUM(Sheet2!C)');
   });
 });
