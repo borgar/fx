@@ -45,6 +45,8 @@ export {
   isReferenceNode,
   isUnaryNode
 } from './isNodeType.ts';
+export { isValidExpression, type OptsIsValidExpression } from './isValidExpression.ts';
+export { isValidReference, type OptsIsValidReference } from './isValidReference.ts';
 export { addA1RangeBounds } from './addA1RangeBounds.ts';
 export { toCol } from './toCol.ts';
 export { fromCol } from './fromCol.ts';
