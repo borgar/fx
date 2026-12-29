@@ -102,6 +102,7 @@ See [Prefixes.md](./Prefixes.md) for documentation on how scopes work in Fx.
 - [parseR1C1Ref](#fxfunctionsparser1c1refmd)
 - [parseStructRef](#fxfunctionsparsestructrefmd)
 - [stringifyA1Ref](#fxfunctionsstringifya1refmd)
+- [stringifyPrefix](#fxfunctionsstringifyprefixmd)
 - [stringifyR1C1Ref](#fxfunctionsstringifyr1c1refmd)
 - [stringifyStructRef](#fxfunctionsstringifystructrefmd)
 - [stringifyTokens](#fxfunctionsstringifytokensmd)
@@ -1050,6 +1051,35 @@ stringifyA1Ref({
 `string`
 
 The reference in A1-style string format.
+
+
+<a name="fxfunctionsstringifyprefixmd"></a>
+
+# stringifyPrefix()
+
+```ts
+function stringifyPrefix(context: readonly string[], forceQuotes?: boolean): string;
+```
+
+Build the prefix for a cell or range without parsing the cell address.
+
+```js
+stringifyPrefix([ "O'Brien" ]) + 'A1';
+// => "'O''Brien'!A1"
+```
+
+## Parameters
+
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `context` | readonly `string`[] | `undefined` | Sheet name, optionally preceded by a workbook name and path. |
+| `forceQuotes?` | `boolean` | `false` | Force single quotes around a non-empty prefix. |
+
+## Returns
+
+`string`
+
+The escaped prefix including the trailing !, or an empty string for an empty context.
 
 
 <a name="fxfunctionsstringifyr1c1refmd"></a>
@@ -2764,6 +2794,12 @@ Re-exports [ReferenceStructXlsx](#fxtype-aliasesreferencestructxlsxmd)
 ### SourceLocation
 
 Re-exports [SourceLocation](#fxtype-aliasessourcelocationmd)
+
+***
+
+### stringifyPrefix
+
+Re-exports [stringifyPrefix](#fxfunctionsstringifyprefixmd)
 
 ***
 
