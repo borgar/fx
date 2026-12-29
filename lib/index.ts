@@ -53,6 +53,7 @@ export { parseA1Ref, type OptsParseA1Ref } from './parseA1Ref.ts';
 export { parseR1C1Range } from './parseR1C1Range.ts';
 export { parseR1C1Ref, type OptsParseR1C1Ref } from './parseR1C1Ref.ts';
 export { parseStructRef } from './parseStructRef.ts';
+export { stringifyRangePrefix as stringifyPrefix } from './stringifyPrefix.ts';
 export { stringifyA1Ref } from './stringifyA1Ref.ts';
 export { stringifyR1C1Ref } from './stringifyR1C1Ref.ts';
 export { stringifyStructRef, type OptsStringifyStructRef } from './stringifyStructRef.ts';

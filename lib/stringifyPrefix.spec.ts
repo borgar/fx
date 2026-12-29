@@ -1,4 +1,5 @@
 import { describe, test, expect } from 'vitest';
+import { stringifyPrefix as formatPrefix } from './index.ts';
 import type { ReferenceA1 } from './types.ts';
 import { stringifyPrefix } from './stringifyPrefix.ts';
 
@@ -7,6 +8,15 @@ function toRef (context: string[]): ReferenceA1 {
 }
 
 describe('stringifyPrefix', () => {
+  test('builds a prefix directly from the context', () => {
+    expect(formatPrefix([])).toBe('');
+    expect(formatPrefix([ 'Sheet1' ]) + 'B2').toBe('Sheet1!B2');
+    expect(formatPrefix([ "O'Brien" ])).toBe("'O''Brien'!");
+    expect(formatPrefix([ 'Book.xlsx', 'Sales:Returns' ])).toBe('[Book.xlsx]Sales:Returns!');
+    expect(formatPrefix([ 'Totals' ], true)).toBe("'Totals'!");
+    expect(() => formatPrefix([ 'a', 'b', 'c', 'd' ])).toThrow('Invalid reference prefix');
+  });
+
   test('basics', () => {
     expect(stringifyPrefix(toRef([ 'xxx' ]))).toBe('xxx!');
     expect(stringifyPrefix(toRef([ 'xxx', 'yyy' ]))).toBe('[xxx]yyy!');

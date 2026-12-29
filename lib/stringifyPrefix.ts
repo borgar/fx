@@ -74,10 +74,28 @@ export function stringifyPrefix (
   ref: ReferenceA1 | ReferenceName | ReferenceStruct | ReferenceR1C1,
   forceQuotes = false
 ): string {
+  return formatContext(ref.context || [], forceQuotes, !('range' in ref));
+}
+
+/**
+ * Build the prefix for a cell or range without parsing the cell address.
+ *
+ * ```js
+ * stringifyPrefix([ "O'Brien" ]) + 'A1';
+ * // => "'O''Brien'!A1"
+ * ```
+ *
+ * @param context Sheet name, optionally preceded by a workbook name and path.
+ * @param [forceQuotes] Force single quotes around a non-empty prefix.
+ * @returns The escaped prefix including the trailing !, or an empty string for an empty context.
+ */
+export function stringifyRangePrefix (context: readonly string[], forceQuotes = false): string {
+  return formatContext(context, forceQuotes, false);
+}
+
+function formatContext (context: readonly string[], forceQuotes: boolean, isName: boolean): string {
   let pre = '';
   let quote = forceQuotes ? 1 : 0;
-  const isName = !('range' in ref);
-  const context = ref.context || [];
   const len = context.length;
   if (len > 3) {
     throw new Error('Invalid reference prefix: ' + JSON.stringify(context));
