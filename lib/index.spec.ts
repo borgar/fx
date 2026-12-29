@@ -11,6 +11,8 @@ import {
   isOperator,
   isRange,
   isReference,
+  isValidExpression,
+  isValidReference,
   isWhitespace,
   mergeRefTokens,
   nodeTypes,
@@ -64,6 +66,12 @@ describe('fx main interface', () => {
   });
   it('isReference exists', () => {
     expect(typeof isReference === 'function').toBeTruthy();
+  });
+  it('isValidExpression exists', () => {
+    expect(typeof isValidExpression === 'function').toBeTruthy();
+  });
+  it('isValidReference exists', () => {
+    expect(typeof isValidReference === 'function').toBeTruthy();
   });
   it('isWhitespace exists', () => {
     expect(typeof isWhitespace === 'function').toBeTruthy();

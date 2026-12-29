@@ -30,3 +30,5 @@ export { stringifyStructRefXlsx as stringifyStructRef } from '../stringifyStruct
 
 export { tokenizeXlsx as tokenize } from '../tokenize.ts';
 export { mergeRefTokensXlsx as mergeRefTokens } from '../mergeRefTokens.ts';
+export { isValidExpressionXlsx as isValidExpression } from '../isValidExpression.ts';
+export { isValidReferenceXlsx as isValidReference } from '../isValidReference.ts';
